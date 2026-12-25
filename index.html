@@ -1,292 +1,200 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="ur" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Raasta — Travel & Ticket Booking</title>
+  <title>راستہ (Raasta) — ٹریول پورٹل</title>
   <style>
-    :root {
-      --bg: #f4f6f8;
-      --card: #ffffff;
-      --primary: #0f5132;
-      --primary-dark: #0a3622;
-      --text: #1f2937;
-      --muted: #6b7280;
-      --border: #d1d5db;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, Arial, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    .wrap { max-width: 720px; margin: 0 auto; padding: 16px; }
-    .header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
-      padding: 20px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-    .header h1 { margin: 0 0 6px; font-size: 24px; }
-    .header p { margin: 0; opacity: 0.92; font-size: 14px; }
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .tab {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 12px 8px;
-      border-radius: 10px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .tab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 18px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      background: #fff;
-    }
-    .hidden { display: none; }
-    .btn {
-      width: 100%;
-      margin-top: 16px;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
-      background: var(--primary);
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .btn:hover { background: var(--primary-dark); }
-    .note { margin-top: 10px; font-size: 12px; color: var(--muted); }
-    @media (max-width: 600px) {
-      .grid { grid-template-columns: 1fr; }
-    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Nastaliq Urdu", sans-serif; }
+    body { margin: 0; background: #f3f5f8; color: #16202a; padding: 16px; }
+    .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #0f5132; }
+    .sub { margin: 0 0 16px; color: #556; font-size: 14px; }
+    .fare-banner { background: #e9f7ef; border: 2px solid #198754; border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
+    .fare-label { font-size: 13px; color: #146c43; }
+    .fare-amount { font-size: 28px; font-weight: 800; color: #0f5132; margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    select, input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
+    .row { margin-bottom: 12px; }
+    .btn { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #16a34a; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn:hover { background: #15803d; }
+    .note { font-size: 12px; color: #64748b; margin-top: 10px; text-align: center; }
+    .rates-box { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #eef2f6; text-align: right; }
+    th { background: #f8fafc; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="header">
-      <h1>Raasta</h1>
-      <p>Bus/Van tickets, family &amp; group tours, and flight inquiries via WhatsApp</p>
+    <h1>راستہ (Raasta)</h1>
+    <p class="sub">اپنا روٹ چنیں، مقررہ کرایہ دیکھیں اور ریکویسٹ WhatsApp پر بھیجیں</p>
+
+    <div class="fare-banner" id="fareBanner">
+      <div class="fare-label">مقررہ کرایہ</div>
+      <div class="fare-amount" id="fareValue">روٹ منتخب کریں</div>
     </div>
 
-    <div class="tabs">
-      <button type="button" class="tab active" data-mode="bus">Bus / Van</button>
-      <button type="button" class="tab" data-mode="tour">Tours / Vehicle</button>
-      <button type="button" class="tab" data-mode="flight">Flights</button>
-    </div>
-
-    <div class="card">
-      <form id="bookingForm">
-        <div class="grid">
-          <div>
-            <label for="name">Passenger Name</label>
-            <input type="text" id="name" placeholder="e.g. Ahmed Raza" required />
-          </div>
-          <div>
-            <label for="phone">WhatsApp / Mobile Number</label>
-            <input type="tel" id="phone" placeholder="0300-0000000" required />
-          </div>
-
-          <!-- BUS FIELDS -->
-          <div class="mode-bus">
-            <label for="busFrom">From City</label>
-            <select id="busFrom"></select>
-          </div>
-          <div class="mode-bus">
-            <label for="busTo">To City</label>
-            <select id="busTo"></select>
-          </div>
-          <div class="mode-bus full hidden" id="customCityWrap">
-            <label for="customCity">Other City (if not listed)</label>
-            <input type="text" id="customCity" placeholder="Enter city name" />
-          </div>
-          <div class="mode-bus">
-            <label for="busDate">Travel Date</label>
-            <input type="date" id="busDate" />
-          </div>
-          <div class="mode-bus">
-            <label for="seats">Seats</label>
-            <input type="number" id="seats" min="1" value="1" />
-          </div>
-
-          <!-- TOUR FIELDS -->
-          <div class="mode-tour hidden">
-            <label for="tourDest">Destination / Tour Plan</label>
-            <input type="text" id="tourDest" placeholder="e.g. Murree, Swat, Hunza" />
-          </div>
-          <div class="mode-tour hidden">
-            <label for="vehicleType">Vehicle Type</label>
-            <select id="vehicleType">
-              <option value="HiAce">HiAce</option>
-              <option value="Grand Cabin">Grand Cabin</option>
-              <option value="Coach / Bus">Coach / Bus</option>
-              <option value="Car / Family Vehicle">Car / Family Vehicle</option>
-            </select>
-          </div>
-          <div class="mode-tour hidden">
-            <label for="tourDate">Departure Date</label>
-            <input type="date" id="tourDate" />
-          </div>
-          <div class="mode-tour hidden">
-            <label for="tourDays">Days</label>
-            <input type="number" id="tourDays" min="1" value="3" />
-          </div>
-
-          <!-- FLIGHT FIELDS -->
-          <div class="mode-flight hidden">
-            <label for="flightFrom">Departure Airport / City</label>
-            <input type="text" id="flightFrom" placeholder="e.g. Lahore (LHE)" />
-          </div>
-          <div class="mode-flight hidden">
-            <label for="flightTo">Arrival Airport / City</label>
-            <input type="text" id="flightTo" placeholder="e.g. Jeddah / Dubai" />
-          </div>
-          <div class="mode-flight hidden">
-            <label for="flightDate">Travel Date</label>
-            <input type="date" id="flightDate" />
-          </div>
-          <div class="mode-flight hidden">
-            <label for="flightPax">Passengers</label>
-            <input type="number" id="flightPax" min="1" value="1" />
-          </div>
-
-          <div class="full">
-            <label for="notes">Extra Notes / Payment Preference</label>
-            <textarea id="notes" rows="3" placeholder="e.g. Window seat, family package, or fare details"></textarea>
-          </div>
+    <form id="bookingForm">
+      <div class="grid row">
+        <div>
+          <label for="fromCity">کہاں سے (From)</label>
+          <select id="fromCity" required>
+            <option value="">شہر چنیں</option>
+            <option value="لاہور">لاہور</option>
+            <option value="کمالیہ">کمالیہ</option>
+            <option value="رجانہ">رجانہ</option>
+            <option value="پیر محل">پیر محل</option>
+            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
+            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
+            <option value="سمندری">سمندری</option>
+            <option value="سرگودھا">سرگودھا</option>
+            <option value="جوہر آباد">جوہر آباد</option>
+            <option value="فیصل آباد">فیصل آباد</option>
+          </select>
         </div>
+        <div>
+          <label for="toCity">کہاں تک (To)</label>
+          <select id="toCity" required>
+            <option value="">منزل چنیں</option>
+            <option value="لاہور">لاہور</option>
+            <option value="کمالیہ">کمالیہ</option>
+            <option value="رجانہ">رجانہ</option>
+            <option value="پیر محل">پیر محل</option>
+            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
+            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
+            <option value="سمندری">سمندری</option>
+            <option value="سرگودھا">سرگودھا</option>
+            <option value="جوہر آباد">جوہر آباد</option>
+            <option value="فیصل آباد">فیصل آباد</option>
+          </select>
+        </div>
+      </div>
 
-        <button type="submit" class="btn">Send Request on WhatsApp</button>
-        <div class="note">Opens WhatsApp with your booking details pre-filled.</div>
-      </form>
+      <div class="grid row">
+        <div>
+          <label for="passengerName">نام</label>
+          <input type="text" id="passengerName" placeholder="آپ کا نام" required />
+        </div>
+        <div>
+          <label for="seats">تعداد / سیٹس</label>
+          <input type="number" id="seats" min="1" max="20" value="1" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="travelDate">تاریخِ سفر</label>
+        <input type="date" id="travelDate" required />
+      </div>
+
+      <button type="submit" class="btn">Send Request on WhatsApp</button>
+      <div class="note">کرایہ روٹ کے حساب سے خود بخود اپڈیٹ ہو جاتا ہے</div>
+    </form>
+
+    <div class="rates-box">
+      <strong>مقررہ ریٹ لسٹ</strong>
+      <table>
+        <thead>
+          <tr><th>روٹ</th><th>کرایہ</th></tr>
+        </thead>
+        <tbody id="ratesTableBody"></tbody>
+      </table>
     </div>
   </div>
 
   <script>
-    // Put your WhatsApp number here without + (example: 923015685503)
+    // یہاں صرف اپنا WhatsApp Business نمبر لکھیں (923XXXXXXXXX)
     const WHATSAPP_NUMBER = "923015685503";
 
-    const CITIES = [
-      "Lahore",
-      "Faisalabad",
-      "Kamalia",
-      "Toba Tek Singh",
-      "Pir Mahal",
-      "Sandhilianwali",
-      "Chichawatni",
-      "Samundri",
-      "Sargodha",
-      "Other City"
-    ];
+    // ریٹس یہاں سے تبدیل کریں
+    const FARES = {
+      "لاہور->کمالیہ": 1400,
+      "کمالیہ->لاہور": 1300,
+      "لاہور->رجانہ": 1000,
+      "رجانہ->لاہور": 1000,
+      "لاہور->پیر محل": 1500,
+      "پیر محل->لاہور": 1500,
+      "لاہور->ٹوبہ ٹیک سنگھ": 1500,
+      "ٹوبہ ٹیک سنگھ->لاہور": 1500,
+      "لاہور->سندھیلیانوالی": 2000,
+      "سندھیلیانوالی->لاہور": 2000,
+      "لاہور->سمندری": 1000,
+      "سمندری->لاہور": 1000,
+      "لاہور->سرگودھا": 1400,
+      "سرگودھا->لاہور": 1400,
+      "لاہور->جوہر آباد": 1500,
+      "جوہر آباد->لاہور": 1500,
+      "لاہور->فیصل آباد": 1400,
+      "فیصل آباد->لاہور": 1400
+    };
 
-    let currentMode = "bus";
+    const fromEl = document.getElementById("fromCity");
+    const toEl = document.getElementById("toCity");
+    const fareValueEl = document.getElementById("fareValue");
+    const seatsEl = document.getElementById("seats");
+    const tableBody = document.getElementById("ratesTableBody");
 
-    const busFrom = document.getElementById("busFrom");
-    const busTo = document.getElementById("busTo");
-    const customCityWrap = document.getElementById("customCityWrap");
-
-    function populateCities() {
-      busFrom.innerHTML = '<option value="">Select city</option>';
-      busTo.innerHTML = '<option value="">Select city</option>';
-
-      CITIES.forEach((city) => {
-        busFrom.add(new Option(city, city));
-        busTo.add(new Option(city, city));
-      });
+    function getUnitFare() {
+      if (!fromEl.value || !toEl.value) return null;
+      return FARES[`${fromEl.value}->${toEl.value}`] ?? null;
     }
 
-    function toggleCustomCity() {
-      const show = busFrom.value === "Other City" || busTo.value === "Other City";
-      customCityWrap.classList.toggle("hidden", !show);
-    }
+    function updateFareDisplay() {
+      const unitFare = getUnitFare();
+      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
 
-    busFrom.addEventListener("change", toggleCustomCity);
-    busTo.addEventListener("change", toggleCustomCity);
-
-    document.querySelectorAll(".tab").forEach((tab) => {
-      tab.addEventListener("click", () => {
-        document.querySelectorAll(".tab").forEach((t) => t.classList.remove("active"));
-        tab.classList.add("active");
-        currentMode = tab.dataset.mode;
-
-        document.querySelectorAll(".mode-bus").forEach((el) => el.classList.toggle("hidden", currentMode !== "bus"));
-        document.querySelectorAll(".mode-tour").forEach((el) => el.classList.toggle("hidden", currentMode !== "tour"));
-        document.querySelectorAll(".mode-flight").forEach((el) => el.classList.toggle("hidden", currentMode !== "flight"));
-        if (currentMode !== "bus") customCityWrap.classList.add("hidden");
-        else toggleCustomCity();
-      });
-    });
-
-    document.getElementById("bookingForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const notes = document.getElementById("notes").value.trim() || "-";
-
-      let lines = [
-        "*Raasta — New Booking Request*",
-        `Name: ${name}`,
-        `Phone: ${phone}`
-      ];
-
-      if (currentMode === "bus") {
-        const extra = document.getElementById("customCity").value.trim();
-        const routeExtra = extra ? ` (${extra})` : "";
-        lines.push("Service: Bus / Van");
-        lines.push(`Route: ${busFrom.value || "-"} -> ${busTo.value || "-"}${routeExtra}`);
-        lines.push(`Date: ${document.getElementById("busDate").value || "-"}`);
-        lines.push(`Seats: ${document.getElementById("seats").value || "1"}`);
-      } else if (currentMode === "tour") {
-        lines.push("Service: Tours / Vehicle");
-        lines.push(`Destination: ${document.getElementById("tourDest").value.trim() || "-"}`);
-        lines.push(`Vehicle: ${document.getElementById("vehicleType").value}`);
-        lines.push(`Date: ${document.getElementById("tourDate").value || "-"}`);
-        lines.push(`Days: ${document.getElementById("tourDays").value || "1"}`);
-      } else {
-        lines.push("Service: Flights");
-        lines.push(`Route: ${document.getElementById("flightFrom").value.trim() || "-"} -> ${document.getElementById("flightTo").value.trim() || "-"}`);
-        lines.push(`Date: ${document.getElementById("flightDate").value || "-"}`);
-        lines.push(`Passengers: ${document.getElementById("flightPax").value || "1"}`);
+      if (!fromEl.value || !toEl.value) {
+        fareValueEl.textContent = "روٹ منتخب کریں";
+        return;
+      }
+      if (fromEl.value === toEl.value) {
+        fareValueEl.textContent = "مختلف شہر چنیں";
+        return;
+      }
+      if (unitFare === null) {
+        fareValueEl.textContent = "WhatsApp پر معلوم کریں";
+        return;
       }
 
-      lines.push(`Notes: ${notes}`);
+      const total = unitFare * seats;
+      fareValueEl.textContent = seats > 1
+        ? `Rs. ${total.toLocaleString()} (Rs. ${unitFare.toLocaleString()} × ${seats})`
+        : `Rs. ${unitFare.toLocaleString()}`;
+    }
 
-      const cleanNumber = WHATSAPP_NUMBER.replace(/\D/g, "");
-      const text = encodeURIComponent(lines.join("\n"));
-      const url = cleanNumber
-        ? `https://wa.me/${cleanNumber}?text=${text}`
-        : `https://wa.me/?text=${text}`;
-
-      window.open(url, "_blank");
+    // جدول بھریں
+    Object.entries(FARES).forEach(([route, price]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${route.replace("->", " ←→ ".replace(" ←→ ", " → "))}</td><td>Rs. ${price.toLocaleString()}</td>`;
+      tableBody.appendChild(tr);
     });
 
-    populateCities();
+    fromEl.addEventListener("change", updateFareDisplay);
+    toEl.addEventListener("change", updateFareDisplay);
+    seatsEl.addEventListener("input", updateFareDisplay);
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("passengerName").value.trim();
+      const date = document.getElementById("travelDate").value;
+      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
+      const unitFare = getUnitFare();
+      const fareText = unitFare !== null
+        ? `Rs. ${(unitFare * seats).toLocaleString()} (مقررہ)`
+        : "WhatsApp پر کنفرم کریں";
+
+      const msg =
+        `السلام علیکم — راستہ (Raasta) بکنگ ریکویسٹ\n` +
+        `نام: ${name}\n` +
+        `روٹ: ${fromEl.value} سے ${toEl.value}\n` +
+        `سیٹس: ${seats}\n` +
+        `تاریخ: ${date}\n` +
+        `کرایہ: ${fareText}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
   </script>
 </body>
 </html>
