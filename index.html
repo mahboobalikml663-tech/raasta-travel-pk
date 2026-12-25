@@ -3,198 +3,563 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>راستہ (Raasta) — ٹریول پورٹل</title>
+  <title>راستہ — ٹریول و بکنگ پورٹل</title>
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Nastaliq Urdu", sans-serif; }
-    body { margin: 0; background: #f3f5f8; color: #16202a; padding: 16px; }
-    .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
-    h1 { margin: 0 0 6px; font-size: 24px; color: #0f5132; }
-    .sub { margin: 0 0 16px; color: #556; font-size: 14px; }
-    .fare-banner { background: #e9f7ef; border: 2px solid #198754; border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
-    .fare-label { font-size: 13px; color: #146c43; }
-    .fare-amount { font-size: 28px; font-weight: 800; color: #0f5132; margin-top: 2px; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
-    select, input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
-    .row { margin-bottom: 12px; }
-    .btn { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #16a34a; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; }
-    .btn:hover { background: #15803d; }
-    .note { font-size: 12px; color: #64748b; margin-top: 10px; text-align: center; }
-    .rates-box { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 7px 6px; border-bottom: 1px solid #eef2f6; text-align: right; }
-    th { background: #f8fafc; }
+    :root {
+      --bg: #f3f6fb;
+      --card: #ffffff;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0ea5e9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #dbe3ee;
+      --male-bg: #dbeafe;
+      --male-border: #2563eb;
+      --female-bg: #fce7f3;
+      --female-border: #db2777;
+      --success: #15803d;
+      --warn: #b45309;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Nastaliq Urdu", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .promo-bar {
+      background: linear-gradient(90deg, #093256, #0f4c81, #0369a1);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .promo-text { flex: 1; text-align: center; }
+    .promo-badge {
+      background: #f59e0b;
+      color: #111827;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 16px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 30px;
+      color: var(--primary-dark);
+      letter-spacing: 0.5px;
+    }
+    header p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 700px) {
+      .modules-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .module-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+    .module-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 10px;
+      color: var(--primary-dark);
+      font-size: 18px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--muted);
+    }
+    input, select, button.action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+    button.action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button.action-btn:hover { background: var(--primary-dark); }
+
+    .slots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 14px;
+    }
+    .slot-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .slot-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .bus-cabin {
+      display: grid;
+      grid-template-columns: 1fr 28px 1fr;
+      gap: 10px;
+      align-items: center;
+      max-width: 420px;
+      margin: 12px auto;
+      padding: 14px;
+      border: 2px dashed var(--border);
+      border-radius: 14px;
+      background: #f8fafc;
+    }
+    .seat-col {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .aisle {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      writing-mode: vertical-rl;
+    }
+    .seat {
+      padding: 12px 6px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .seat.male { background: var(--male-bg); border-color: var(--male-border); color: #1e3a8a; }
+    .seat.female { background: var(--female-bg); border-color: var(--female-border); color: #831843; }
+    .seat.selected { outline: 3px solid #111827; transform: scale(1.03); }
+
+    .timer-box {
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+      color: var(--warn);
+      padding: 12px;
+      border-radius: 12px;
+      font-weight: 700;
+      text-align: center;
+      margin: 12px 0;
+    }
+
+    .ticket {
+      border: 2px solid var(--primary);
+      border-radius: 14px;
+      padding: 16px;
+      background: #f0f9ff;
+      margin-top: 12px;
+    }
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      font-size: 14px;
+    }
+    .wa-link {
+      display: inline-block;
+      margin-top: 12px;
+      background: #16a34a;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+    .hidden { display: none; }
+
+    footer {
+      background: var(--primary-dark);
+      color: #e2e8f0;
+      padding: 18px 16px;
+      margin-top: 24px;
+      text-align: center;
+      font-size: 14px;
+    }
+    .payment-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .pay-chip {
+      background: rgba(255,255,255,0.12);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
+  <div class="promo-bar">
+    <span class="promo-badge">آفر</span>
+    <div class="promo-text" id="promoText">نیو سبحان: لاہور تا کمالیہ پر 15% آف</div>
+  </div>
+
+  <header>
     <h1>راستہ (Raasta)</h1>
-    <p class="sub">اپنا روٹ چنیں، مقررہ کرایہ دیکھیں اور ریکویسٹ WhatsApp پر بھیجیں</p>
+    <p>ملٹی سروس ٹریول، ایئر، ہوٹل، سینما، ٹورز، کار، ایونٹ اور اسپورٹس بکنگ پورٹل</p>
+  </header>
 
-    <div class="fare-banner" id="fareBanner">
-      <div class="fare-label">مقررہ کرایہ</div>
-      <div class="fare-amount" id="fareValue">روٹ منتخب کریں</div>
-    </div>
+  <main class="container">
+    <div class="modules-grid" id="modulesGrid"></div>
 
-    <form id="bookingForm">
-      <div class="grid row">
+    <section class="card" id="busSection">
+      <h2>بسز بکنگ</h2>
+      <div class="row">
         <div>
-          <label for="fromCity">کہاں سے (From)</label>
-          <select id="fromCity" required>
-            <option value="">شہر چنیں</option>
-            <option value="لاہور">لاہور</option>
-            <option value="کمالیہ">کمالیہ</option>
-            <option value="رجانہ">رجانہ</option>
-            <option value="پیر محل">پیر محل</option>
-            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
-            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
-            <option value="سمندری">سمندری</option>
-            <option value="سرگودھا">سرگودھا</option>
-            <option value="جوہر آباد">جوہر آباد</option>
-            <option value="فیصل آباد">فیصل آباد</option>
-          </select>
+          <label for="routeSelect">روٹ (From ↔ To)</label>
+          <select id="routeSelect"></select>
         </div>
         <div>
-          <label for="toCity">کہاں تک (To)</label>
-          <select id="toCity" required>
-            <option value="">منزل چنیں</option>
-            <option value="لاہور">لاہور</option>
-            <option value="کمالیہ">کمالیہ</option>
-            <option value="رجانہ">رجانہ</option>
-            <option value="پیر محل">پیر محل</option>
-            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
-            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
-            <option value="سمندری">سمندری</option>
-            <option value="سرگودھا">سرگودھا</option>
-            <option value="جوہر آباد">جوہر آباد</option>
-            <option value="فیصل آباد">فیصل آباد</option>
-          </select>
+          <label for="companySelect">ٹرانسپورٹ کمپنی</label>
+          <select id="companySelect"></select>
+        </div>
+        <div>
+          <label for="fareTypeSelect">کرایہ قسم</label>
+          <select id="fareTypeSelect"></select>
         </div>
       </div>
 
-      <div class="grid row">
-        <div>
-          <label for="passengerName">نام</label>
-          <input type="text" id="passengerName" placeholder="آپ کا نام" required />
-        </div>
-        <div>
-          <label for="seats">تعداد / سیٹس</label>
-          <input type="number" id="seats" min="1" max="20" value="1" required />
-        </div>
+      <label>روانگی کے اوقات (24 گھنٹے — 12 سلاٹس)</label>
+      <div class="slots" id="timeSlots"></div>
+
+      <label>سیٹ میپ (10 تا 17 — نیلی: میل، گلابی: فی میل)</label>
+      <div class="bus-cabin">
+        <div class="seat-col" id="leftSeats"></div>
+        <div class="aisle">گزرگاہ</div>
+        <div class="seat-col" id="rightSeats"></div>
       </div>
 
       <div class="row">
-        <label for="travelDate">تاریخِ سفر</label>
-        <input type="date" id="travelDate" required />
+        <div>
+          <label for="pName">مسافر کا نام</label>
+          <input id="pName" type="text" placeholder="مکمل نام" />
+        </div>
+        <div>
+          <label for="pCnic">شناختی کارڈ نمبر (CNIC)</label>
+          <input id="pCnic" type="text" placeholder="35202-XXXXXXX-X" />
+        </div>
+        <div>
+          <label for="pPhone">فون نمبر</label>
+          <input id="pPhone" type="tel" placeholder="03XX-XXXXXXX" />
+        </div>
+        <div>
+          <label for="pPassport">پاسپورٹ نمبر (اختیاری / لازمی خانہ)</label>
+          <input id="pPassport" type="text" placeholder="پاسپورٹ نمبر" />
+        </div>
       </div>
 
-      <button type="submit" class="btn">Send Request on WhatsApp</button>
-      <div class="note">کرایہ روٹ کے حساب سے خود بخود اپڈیٹ ہو جاتا ہے</div>
-    </form>
+      <button class="action-btn" id="startTimerBtn">بکنگ شروع کریں (15 منٹ ادائیگی ٹائمر)</button>
 
-    <div class="rates-box">
-      <strong>مقررہ ریٹ لسٹ</strong>
-      <table>
-        <thead>
-          <tr><th>روٹ</th><th>کرایہ</th></tr>
-        </thead>
-        <tbody id="ratesTableBody"></tbody>
-      </table>
+      <div class="timer-box hidden" id="timerBox">
+        باقی وقت: <span id="timerDisplay">15:00</span> — ادائیگی کے لیے نمبر:
+        <span id="payNumbersInline"></span>
+        <div style="margin-top:10px;">
+          <button class="action-btn" id="confirmTicketBtn" style="background:#15803d;">ادائیگی ہو گئی — ٹکٹ کنفرم کریں و WhatsApp بھیجیں</button>
+        </div>
+      </div>
+
+      <div class="ticket hidden" id="ticketCard">
+        <h3>ڈیجیٹل ٹکٹ (تصدیق شدہ)</h3>
+        <div class="ticket-grid" id="ticketDetails"></div>
+        <a class="wa-link" id="waDirectLink" target="_blank" rel="noopener">WhatsApp پر دوبارہ کھولیں</a>
+      </div>
+    </section>
+
+    <section class="card hidden" id="otherModuleSection">
+      <h2 id="otherModuleTitle">سیکشن</h2>
+      <p id="otherModuleDesc">اس ماڈیول کی بکنگ جلد لائیو ہو رہی ہے۔ آپ کے منتخب کردہ روٹ اور پروفائل کے ساتھ تفصیلات یہاں ظاہر ہوں گی۔</p>
+    </section>
+  </main>
+
+  <footer>
+    <div>اکاؤنٹ نام: <strong id="footerAccountName">راستہ (Raasta)</strong></div>
+    <div class="payment-strip">
+      <span class="pay-chip">WhatsApp: <strong id="footerWhatsapp">923000000000</strong></span>
+      <span class="pay-chip">JazzCash: <strong id="footerJazzCash">03XX-XXXXXXX</strong></span>
+      <span class="pay-chip">EasyPaisa: <strong id="footerEasyPaisa">03XX-XXXXXXX</strong></span>
     </div>
-  </div>
+  </footer>
 
   <script>
-    // یہاں صرف اپنا WhatsApp Business نمبر لکھیں (923XXXXXXXXX)
-    const WHATSAPP_NUMBER = "923015685503";
-
-    // ریٹس یہاں سے تبدیل کریں
-    const FARES = {
-      "لاہور->کمالیہ": 1400,
-      "کمالیہ->لاہور": 1300,
-      "لاہور->رجانہ": 1000,
-      "رجانہ->لاہور": 1000,
-      "لاہور->پیر محل": 1500,
-      "پیر محل->لاہور": 1500,
-      "لاہور->ٹوبہ ٹیک سنگھ": 1500,
-      "ٹوبہ ٹیک سنگھ->لاہور": 1500,
-      "لاہور->سندھیلیانوالی": 2000,
-      "سندھیلیانوالی->لاہور": 2000,
-      "لاہور->سمندری": 1000,
-      "سمندری->لاہور": 1000,
-      "لاہور->سرگودھا": 1400,
-      "سرگودھا->لاہور": 1400,
-      "لاہور->جوہر آباد": 1500,
-      "جوہر آباد->لاہور": 1500,
-      "لاہور->فیصل آباد": 1400,
-      "فیصل آباد->لاہور": 1400
+    const PAYMENT_CONFIG = {
+      accountName: 'راستہ (Raasta)',
+      whatsappNumber: '923015685503',
+      jazzcashNumber: '03015685503',
+      easypaisaNumber: '03015685503'
     };
 
-    const fromEl = document.getElementById("fromCity");
-    const toEl = document.getElementById("toCity");
-    const fareValueEl = document.getElementById("fareValue");
-    const seatsEl = document.getElementById("seats");
-    const tableBody = document.getElementById("ratesTableBody");
+    const PROMOS = [
+      'نیو سبحان: لاہور تا کمالیہ پر 15% آف',
+      'کراچی سلیپر روٹس پر خصوصی ڈسکاؤنٹ — ابھی بک کریں',
+      'فیملی و ٹورز بکنگ پر 10% کیش بیک آفر'
+    ];
 
-    function getUnitFare() {
-      if (!fromEl.value || !toEl.value) return null;
-      return FARES[`${fromEl.value}->${toEl.value}`] ?? null;
-    }
+    const MODULES = [
+      'بسز', 'ایئر ٹکٹ', 'سینما', 'ٹورز',
+      'کار', 'ہوٹل', 'ایونٹ', 'اسپورٹس'
+    ];
 
-    function updateFareDisplay() {
-      const unitFare = getUnitFare();
-      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
+    const ROUTES = [
+      { label: 'لاہور ↔ کمالیہ', companies: ['نیو سبحان', 'نیازی ایکسپریس 99 گروپ', 'نیازی ایکسپریس 87 گروپ', 'مسلم موورز'], fares: [{ name: 'عام سیٹ', price: 1800 }] },
+      { label: 'لاہور ↔ رجانہ', companies: ['بشیر سنز', 'نیازی ایکسپریس', '99 گروپ', 'نیو سبحان', 'مسلم اوبر'], fares: [{ name: 'عام سیٹ', price: 1700 }] },
+      { label: 'لاہور ↔ چکوال', companies: ['صوفی ٹریولز'], fares: [{ name: 'عام سیٹ', price: 1900 }] },
+      { label: 'لاہور ↔ بہاولپور', companies: ['مسلم اوبر', 'سندھو ٹریولز'], fares: [{ name: 'عام سیٹ', price: 2500 }] },
+      { label: 'لاہور ↔ جھنگ', companies: ['اقبال سنز'], fares: [{ name: 'عام سیٹ', price: 1600 }] },
+      { label: 'شیخوپورہ ↔ اسلام آباد', companies: ['دربار ٹریولز', 'ورک ٹریولز'], fares: [{ name: 'عام سیٹ', price: 2200 }] },
+      { label: 'لاہور ↔ ڈیرہ والا چشتیاں', companies: ['ناتھکو'], fares: [{ name: 'عام سیٹ', price: 2400 }] },
+      { label: 'لاہور ↔ میانوالی / ڈی آئی خان', companies: ['ڈائمنڈ کوچ'], fares: [{ name: 'عام سیٹ', price: 2600 }] },
+      { label: 'مانسہرہ ↔ کراچی', companies: ['گجر ایکسپریس', 'بالا گجر', 'بی ٹی ایم (بلال ٹریولز)'], fares: [{ name: 'سیٹ کرایہ', price: 11000 }, { name: 'سلیپر کرایہ', price: 13500 }] },
+      { label: 'کوئٹہ روٹ', companies: ['نیو مہکھتر', 'اے کے موٹرز', 'السیف', 'سدا بہار', 'سپر سدا بہار'], fares: [{ name: 'سیٹ کرایہ', price: 10500 }, { name: 'سلیپر کرایہ', price: 13000 }] },
+      { label: 'کراچی روٹ', companies: ['سرینگر ایکسپریس', 'سوات کوچ', 'نیو سوات کوچ'], fares: [{ name: 'سیٹ کرایہ', price: 11000 }, { name: 'سلیپر کرایہ', price: 13500 }] },
+      { label: 'لاہور ↔ مظفرآباد', companies: ['مظفرآباد ایکسپریس', 'سرینگر ایکسپریس'], fares: [{ name: 'عام سیٹ', price: 2300 }] },
+      { label: 'لاہور ↔ کوہاٹ', companies: ['شاہین ایکسپریس'], fares: [{ name: 'عام سیٹ', price: 2700 }] }
+    ];
 
-      if (!fromEl.value || !toEl.value) {
-        fareValueEl.textContent = "روٹ منتخب کریں";
-        return;
-      }
-      if (fromEl.value === toEl.value) {
-        fareValueEl.textContent = "مختلف شہر چنیں";
-        return;
-      }
-      if (unitFare === null) {
-        fareValueEl.textContent = "WhatsApp پر معلوم کریں";
-        return;
-      }
+    const TIME_SLOTS = ['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00'];
+    const SEATS = [
+      { num: 10, gender: 'male', side: 'left' },
+      { num: 11, gender: 'male', side: 'left' },
+      { num: 12, gender: 'female', side: 'left' },
+      { num: 13, gender: 'female', side: 'left' },
+      { num: 14, gender: 'male', side: 'right' },
+      { num: 15, gender: 'male', side: 'right' },
+      { num: 16, gender: 'female', side: 'right' },
+      { num: 17, gender: 'female', side: 'right' }
+    ];
 
-      const total = unitFare * seats;
-      fareValueEl.textContent = seats > 1
-        ? `Rs. ${total.toLocaleString()} (Rs. ${unitFare.toLocaleString()} × ${seats})`
-        : `Rs. ${unitFare.toLocaleString()}`;
-    }
+    let selectedSlot = TIME_SLOTS[0];
+    let selectedSeat = 10;
+    let timerInterval = null;
 
-    // جدول بھریں
-    Object.entries(FARES).forEach(([route, price]) => {
-      const tr = document.createElement("tr");
-      tr.innerHTML = `<td>${route.replace("->", " ←→ ".replace(" ←→ ", " → "))}</td><td>Rs. ${price.toLocaleString()}</td>`;
-      tableBody.appendChild(tr);
+    document.getElementById('footerAccountName').textContent = PAYMENT_CONFIG.accountName;
+    document.getElementById('footerWhatsapp').textContent = PAYMENT_CONFIG.whatsappNumber;
+    document.getElementById('footerJazzCash').textContent = PAYMENT_CONFIG.jazzcashNumber;
+    document.getElementById('footerEasyPaisa').textContent = PAYMENT_CONFIG.easypaisaNumber;
+    document.getElementById('payNumbersInline').textContent =
+      `JazzCash: ${PAYMENT_CONFIG.jazzcashNumber} | EasyPaisa: ${PAYMENT_CONFIG.easypaisaNumber}`;
+
+    let promoIdx = 0;
+    setInterval(() => {
+      promoIdx = (promoIdx + 1) % PROMOS.length;
+      document.getElementById('promoText').textContent = PROMOS[promoIdx];
+    }, 3500);
+
+    const modulesGrid = document.getElementById('modulesGrid');
+    MODULES.forEach((mod, idx) => {
+      const btn = document.createElement('button');
+      btn.className = 'module-btn' + (idx === 0 ? ' active' : '');
+      btn.textContent = mod;
+      btn.onclick = () => {
+        document.querySelectorAll('.module-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const isBus = idx === 0;
+        document.getElementById('busSection').classList.toggle('hidden', !isBus);
+        document.getElementById('otherModuleSection').classList.toggle('hidden', isBus);
+        if (!isBus) {
+          document.getElementById('otherModuleTitle').textContent = mod + ' بکنگ';
+        }
+      };
+      modulesGrid.appendChild(btn);
     });
 
-    fromEl.addEventListener("change", updateFareDisplay);
-    toEl.addEventListener("change", updateFareDisplay);
-    seatsEl.addEventListener("input", updateFareDisplay);
+    const routeSelect = document.getElementById('routeSelect');
+    const companySelect = document.getElementById('companySelect');
+    const fareTypeSelect = document.getElementById('fareTypeSelect');
 
-    document.getElementById("bookingForm").addEventListener("submit", function (e) {
-      e.preventDefault();
-      const name = document.getElementById("passengerName").value.trim();
-      const date = document.getElementById("travelDate").value;
-      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
-      const unitFare = getUnitFare();
-      const fareText = unitFare !== null
-        ? `Rs. ${(unitFare * seats).toLocaleString()} (مقررہ)`
-        : "WhatsApp پر کنفرم کریں";
-
-      const msg =
-        `السلام علیکم — راستہ (Raasta) بکنگ ریکویسٹ\n` +
-        `نام: ${name}\n` +
-        `روٹ: ${fromEl.value} سے ${toEl.value}\n` +
-        `سیٹس: ${seats}\n` +
-        `تاریخ: ${date}\n` +
-        `کرایہ: ${fareText}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+    ROUTES.forEach((r, i) => {
+      const opt = document.createElement('option');
+      opt.value = i;
+      opt.textContent = r.label;
+      routeSelect.appendChild(opt);
     });
+
+    function syncRouteDetails() {
+      const route = ROUTES[routeSelect.value];
+      companySelect.innerHTML = '';
+      route.companies.forEach(c => {
+        const opt = document.createElement('option');
+        opt.textContent = c;
+        companySelect.appendChild(opt);
+      });
+      fareTypeSelect.innerHTML = '';
+      route.fares.forEach(f => {
+        const opt = document.createElement('option');
+        opt.value = f.price;
+        opt.textContent = `${f.name} — Rs. ${f.price.toLocaleString()}`;
+        fareTypeSelect.appendChild(opt);
+      });
+    }
+    routeSelect.onchange = syncRouteDetails;
+    syncRouteDetails();
+
+    const slotsEl = document.getElementById('timeSlots');
+    TIME_SLOTS.forEach(t => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'slot-btn' + (t === selectedSlot ? ' active' : '');
+      btn.textContent = t;
+      btn.onclick = () => {
+        selectedSlot = t;
+        document.querySelectorAll('.slot-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+      slotsEl.appendChild(btn);
+    });
+
+    const leftEl = document.getElementById('leftSeats');
+    const rightEl = document.getElementById('rightSeats');
+    SEATS.forEach(s => {
+      const div = document.createElement('div');
+      div.className = `seat ${s.gender}` + (s.num === selectedSeat ? ' selected' : '');
+      div.textContent = s.num;
+      div.onclick = () => {
+        selectedSeat = s.num;
+        document.querySelectorAll('.seat').forEach(el => el.classList.remove('selected'));
+        div.classList.add('selected');
+      };
+      (s.side === 'left' ? leftEl : rightEl).appendChild(div);
+    });
+
+    document.getElementById('startTimerBtn').onclick = () => {
+      clearInterval(timerInterval);
+      let remaining = 15 * 60;
+      const box = document.getElementById('timerBox');
+      const disp = document.getElementById('timerDisplay');
+      box.classList.remove('hidden');
+
+      const renderTime = () => {
+        const m = String(Math.floor(remaining / 60)).padStart(2, '0');
+        const s = String(remaining % 60).padStart(2, '0');
+        disp.textContent = `${m}:${s}`;
+      };
+      renderTime();
+
+      timerInterval = setInterval(() => {
+        if (remaining <= 0) {
+          clearInterval(timerInterval);
+          disp.textContent = 'ختم';
+          return;
+        }
+        remaining -= 1;
+        renderTime();
+      }, 1000);
+    };
+
+    document.getElementById('confirmTicketBtn').onclick = () => {
+      const route = ROUTES[routeSelect.value];
+      const name = document.getElementById('pName').value.trim() || 'مسافر';
+      const cnic = document.getElementById('pCnic').value.trim() || 'درج نہیں';
+      const phone = document.getElementById('pPhone').value.trim() || 'درج نہیں';
+      const passport = document.getElementById('pPassport').value.trim() || 'درج نہیں';
+      const fare = Number(fareTypeSelect.value).toLocaleString();
+
+      document.getElementById('ticketDetails').innerHTML = `
+        <div><strong>نام:</strong> ${name}</div>
+        <div><strong>سیٹ نمبر:</strong> ${selectedSeat}</div>
+        <div><strong>کمپنی:</strong> ${companySelect.value}</div>
+        <div><strong>روٹ:</strong> ${route.label}</div>
+        <div><strong>وقت:</strong> ${selectedSlot}</div>
+        <div><strong>کرایہ:</strong> Rs. ${fare}</div>
+        <div><strong>CNIC:</strong> ${cnic}</div>
+        <div><strong>فون / پاسپورٹ:</strong> ${phone} / ${passport}</div>
+      `;
+      document.getElementById('ticketCard').classList.remove('hidden');
+
+      const msg = [
+        'السلام علیکم، راستہ سے ٹکٹ کنفرم کرنے کی درخواست:',
+        `نام: ${name}`,
+        `روٹ: ${route.label}`,
+        `کمپنی: ${companySelect.value}`,
+        `وقت: ${selectedSlot}`,
+        `سیٹ نمبر: ${selectedSeat}`,
+        `کرایہ: Rs. ${fare}`,
+        `CNIC: ${cnic}`,
+        `فون: ${phone}`,
+        `پاسپورٹ: ${passport}`
+      ].join('\n');
+
+      const waUrl = `https://wa.me/${PAYMENT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
+      const linkEl = document.getElementById('waDirectLink');
+      linkEl.href = waUrl;
+      window.open(waUrl, '_blank', 'noopener');
+    };
   </script>
 </body>
 </html>
