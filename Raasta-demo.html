@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>راستہ (Raasta) — ٹریول پورٹل</title>
+  <style>
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Noto Nastaliq Urdu", sans-serif; }
+    body { margin: 0; background: #f3f5f8; color: #16202a; padding: 16px; }
+    .wrap { max-width: 540px; margin: 0 auto; background: #fff; border-radius: 14px; padding: 20px; box-shadow: 0 6px 24px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 6px; font-size: 24px; color: #0f5132; }
+    .sub { margin: 0 0 16px; color: #556; font-size: 14px; }
+    .fare-banner { background: #e9f7ef; border: 2px solid #198754; border-radius: 12px; padding: 14px; margin-bottom: 16px; text-align: center; }
+    .fare-label { font-size: 13px; color: #146c43; }
+    .fare-amount { font-size: 28px; font-weight: 800; color: #0f5132; margin-top: 2px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    select, input { width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #fff; }
+    .row { margin-bottom: 12px; }
+    .btn { width: 100%; padding: 14px; border: 0; border-radius: 12px; background: #16a34a; color: #fff; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 8px; }
+    .btn:hover { background: #15803d; }
+    .note { font-size: 12px; color: #64748b; margin-top: 10px; text-align: center; }
+    .rates-box { margin-top: 20px; border-top: 1px solid #e2e8f0; padding-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid #eef2f6; text-align: right; }
+    th { background: #f8fafc; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>راستہ (Raasta)</h1>
+    <p class="sub">اپنا روٹ چنیں، مقررہ کرایہ دیکھیں اور ریکویسٹ WhatsApp پر بھیجیں</p>
+
+    <div class="fare-banner" id="fareBanner">
+      <div class="fare-label">مقررہ کرایہ</div>
+      <div class="fare-amount" id="fareValue">روٹ منتخب کریں</div>
+    </div>
+
+    <form id="bookingForm">
+      <div class="grid row">
+        <div>
+          <label for="fromCity">کہاں سے (From)</label>
+          <select id="fromCity" required>
+            <option value="">شہر چنیں</option>
+            <option value="لاہور">لاہور</option>
+            <option value="کمالیہ">کمالیہ</option>
+            <option value="رجانہ">رجانہ</option>
+            <option value="پیر محل">پیر محل</option>
+            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
+            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
+            <option value="سمندری">سمندری</option>
+            <option value="سرگودھا">سرگودھا</option>
+            <option value="جوہر آباد">جوہر آباد</option>
+            <option value="فیصل آباد">فیصل آباد</option>
+          </select>
+        </div>
+        <div>
+          <label for="toCity">کہاں تک (To)</label>
+          <select id="toCity" required>
+            <option value="">منزل چنیں</option>
+            <option value="لاہور">لاہور</option>
+            <option value="کمالیہ">کمالیہ</option>
+            <option value="رجانہ">رجانہ</option>
+            <option value="پیر محل">پیر محل</option>
+            <option value="ٹوبہ ٹیک سنگھ">ٹوبہ ٹیک سنگھ</option>
+            <option value="سندھیلیانوالی">سندھیلیانوالی</option>
+            <option value="سمندری">سمندری</option>
+            <option value="سرگودھا">سرگودھا</option>
+            <option value="جوہر آباد">جوہر آباد</option>
+            <option value="فیصل آباد">فیصل آباد</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid row">
+        <div>
+          <label for="passengerName">نام</label>
+          <input type="text" id="passengerName" placeholder="آپ کا نام" required />
+        </div>
+        <div>
+          <label for="seats">تعداد / سیٹس</label>
+          <input type="number" id="seats" min="1" max="20" value="1" required />
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="travelDate">تاریخِ سفر</label>
+        <input type="date" id="travelDate" required />
+      </div>
+
+      <button type="submit" class="btn">Send Request on WhatsApp</button>
+      <div class="note">کرایہ روٹ کے حساب سے خود بخود اپڈیٹ ہو جاتا ہے</div>
+    </form>
+
+    <div class="rates-box">
+      <strong>مقررہ ریٹ لسٹ</strong>
+      <table>
+        <thead>
+          <tr><th>روٹ</th><th>کرایہ</th></tr>
+        </thead>
+        <tbody id="ratesTableBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    // یہاں صرف اپنا WhatsApp Business نمبر لکھیں (923XXXXXXXXX)
+    const WHATSAPP_NUMBER = "923015685503";
+
+    // ریٹس یہاں سے تبدیل کریں
+    const FARES = {
+      "لاہور->کمالیہ": 1400,
+      "کمالیہ->لاہور": 1300,
+      "لاہور->رجانہ": 1000,
+      "رجانہ->لاہور": 1000,
+      "لاہور->پیر محل": 1500,
+      "پیر محل->لاہور": 1500,
+      "لاہور->ٹوبہ ٹیک سنگھ": 1500,
+      "ٹوبہ ٹیک سنگھ->لاہور": 1500,
+      "لاہور->سندھیلیانوالی": 2000,
+      "سندھیلیانوالی->لاہور": 2000,
+      "لاہور->سمندری": 1000,
+      "سمندری->لاہور": 1000,
+      "لاہور->سرگودھا": 1400,
+      "سرگودھا->لاہور": 1400,
+      "لاہور->جوہر آباد": 1500,
+      "جوہر آباد->لاہور": 1500,
+      "لاہور->فیصل آباد": 1400,
+      "فیصل آباد->لاہور": 1400
+    };
+
+    const fromEl = document.getElementById("fromCity");
+    const toEl = document.getElementById("toCity");
+    const fareValueEl = document.getElementById("fareValue");
+    const seatsEl = document.getElementById("seats");
+    const tableBody = document.getElementById("ratesTableBody");
+
+    function getUnitFare() {
+      if (!fromEl.value || !toEl.value) return null;
+      return FARES[`${fromEl.value}->${toEl.value}`] ?? null;
+    }
+
+    function updateFareDisplay() {
+      const unitFare = getUnitFare();
+      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
+
+      if (!fromEl.value || !toEl.value) {
+        fareValueEl.textContent = "روٹ منتخب کریں";
+        return;
+      }
+      if (fromEl.value === toEl.value) {
+        fareValueEl.textContent = "مختلف شہر چنیں";
+        return;
+      }
+      if (unitFare === null) {
+        fareValueEl.textContent = "WhatsApp پر معلوم کریں";
+        return;
+      }
+
+      const total = unitFare * seats;
+      fareValueEl.textContent = seats > 1
+        ? `Rs. ${total.toLocaleString()} (Rs. ${unitFare.toLocaleString()} × ${seats})`
+        : `Rs. ${unitFare.toLocaleString()}`;
+    }
+
+    // جدول بھریں
+    Object.entries(FARES).forEach(([route, price]) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${route.replace("->", " ←→ ".replace(" ←→ ", " → "))}</td><td>Rs. ${price.toLocaleString()}</td>`;
+      tableBody.appendChild(tr);
+    });
+
+    fromEl.addEventListener("change", updateFareDisplay);
+    toEl.addEventListener("change", updateFareDisplay);
+    seatsEl.addEventListener("input", updateFareDisplay);
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("passengerName").value.trim();
+      const date = document.getElementById("travelDate").value;
+      const seats = Math.max(1, parseInt(seatsEl.value || "1", 10));
+      const unitFare = getUnitFare();
+      const fareText = unitFare !== null
+        ? `Rs. ${(unitFare * seats).toLocaleString()} (مقررہ)`
+        : "WhatsApp پر کنفرم کریں";
+
+      const msg =
+        `السلام علیکم — راستہ (Raasta) بکنگ ریکویسٹ\n` +
+        `نام: ${name}\n` +
+        `روٹ: ${fromEl.value} سے ${toEl.value}\n` +
+        `سیٹس: ${seats}\n` +
+        `تاریخ: ${date}\n` +
+        `کرایہ: ${fareText}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
